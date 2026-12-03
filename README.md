@@ -60,6 +60,7 @@ git clone https://github.com/satvikdaram/docs-live-typer.git
 | Change pause lengths | **Settings → Pauses** |
 | Get the timing data | **Download timing log** after a run |
 | Humanize text first | **Humanize** (with *Start typing after humanizing* on, it types right after) |
+| Humanize more than 200 words | Highlight about 170 words, press **Humanize**, then the next part |
 | See humanizeai.pro itself | **Show site** (it runs invisibly behind the panel); **← Back** hides it |
 
 ## Documentation

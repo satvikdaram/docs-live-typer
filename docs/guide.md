@@ -69,7 +69,9 @@ If a typo is being fixed when you press Pause or Stop, the fix finishes first, s
 1. Paste your text into the box.
 2. Press **Humanize**.
 
-The extension puts your text into [humanizeai.pro](https://www.humanizeai.pro/), which keeps running invisibly behind the panel, and presses the site's own *Humanize AI* button. When the result is ready it **replaces the text in the box**, and the panel stays at the top. With **Start typing after humanizing** on, typing starts right away. Otherwise check the text and press **Start** yourself.
+**Longer than 200 words?** humanizeai.pro takes up to 200 words at a time. Highlight a part of the text (about 170 words, a paragraph or two) and press **Humanize**: only that part is rewritten, in place, and the rest stays as it is. Then highlight the next part and press again. While you highlight, a counter under the box shows e.g. **170 of 200 words selected**, and turns amber past 200.
+
+The extension puts your text into [humanizeai.pro](https://www.humanizeai.pro/), which keeps running invisibly behind the panel, and presses the site's own *Humanize AI* button. When the result is ready it **replaces the text it came from** (the highlighted part, or the whole box), and the panel stays at the top. With **Start typing after humanizing** on, typing starts right away when the whole text was humanized (not after humanizing just a part). Otherwise check the text and press **Start** yourself.
 
 | Control | What it does |
 |---|---|

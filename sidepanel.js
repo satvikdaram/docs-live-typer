@@ -195,11 +195,18 @@ chrome.runtime.onMessage.addListener((msg) => {
   if (!msg || msg.type !== 'humanizer-output' || typeof msg.text !== 'string' || !msg.text.trim()) return;
   if (!humanizing) return; // only use results you asked for
   const words = (msg.text.trim().match(/\S+/g) || []).length;
-  finishHumanize(`Humanized · ${words.toLocaleString('en-US')} words`);
-  typer.setDraft(msg.text);
+  finishHumanize();
+  // Replace the part that was humanized (the highlighted part, or everything).
+  const whole = typer.applyHumanized(msg.text);
   view.scrollTop = 0;
-  if (autoStart.checked) typer.start();
-  else typer.focusText();
+  if (whole) {
+    typer.setHumanizeState({ message: `Humanized · ${words.toLocaleString('en-US')} words` });
+    if (autoStart.checked) typer.start();
+    else typer.focusText();
+  } else {
+    // A part was humanized: typing waits until you're done with the rest.
+    typer.setHumanizeState({ message: `Part humanized · ${words.toLocaleString('en-US')} words. Highlight the next part, or press Start.` });
+  }
 });
 
 autoStart.addEventListener('change', () => {

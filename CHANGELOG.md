@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- **Humanize a highlighted part:** highlight some of the text and press **Humanize** to rewrite just that part, in place. Handy for texts over humanizeai.pro's 200-word limit: do about 170 words at a time.
+- A counter under the text box shows e.g. **170 of 200 words selected**, and turns amber past 200. Pressing Humanize on more than 200 words explains what to do instead of failing.
+
 ## 1.3.0
 
 - **Faster typing:** new **Turbo** preset (150 WPM), and Custom speed now goes up to 300 WPM. The shortest possible keystroke dropped from 35 ms to 20 ms so high speeds aren't capped.

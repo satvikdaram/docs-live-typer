@@ -1012,3 +1012,14 @@ body.show-site .site-details {
   border: 1px solid var(--hairline-strong);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
+
+/* "170 of 200 words selected": turns amber past humanizeai.pro's 200-word limit. */
+.sel-count {
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.sel-count.is-over {
+  color: var(--amber);
+}

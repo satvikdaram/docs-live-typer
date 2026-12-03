@@ -29,6 +29,13 @@ const TOGGLES = {
 
 let mountCount = 0;
 
+// humanizeai.pro accepts at most this many words per request.
+export const HUMANIZE_WORD_LIMIT = 200;
+
+function countWords(text) {
+  return (String(text).trim().match(/\S+/g) || []).length;
+}
+
 export function mountTyper(root, { onHumanize = null } = {}) {
   const p = `typer${++mountCount}`;
   root.innerHTML = buildTemplate(p);
@@ -41,6 +48,7 @@ export function mountTyper(root, { onHumanize = null } = {}) {
     counts: $('counts'),
     humanize: $('humanize'),
     humanizeStatus: $('humanizeStatus'),
+    selCount: $('selCount'),
     autoRow: $('autoRow'),
     speedValue: $('speedValue'),
     presets: [...root.querySelectorAll('[data-wpm]')],
@@ -78,6 +86,7 @@ export function mountTyper(root, { onHumanize = null } = {}) {
   let draftTouched = false;
   let shortcutLabel = '';
   let humanizeBusy = false;
+  let humanizeRange = null; // { start, end } of the text being humanized
 
   // ---------- connection to the service worker ----------
 
@@ -194,6 +203,35 @@ export function mountTyper(root, { onHumanize = null } = {}) {
     const chars = Array.from(v).length;
     const words = (v.trim().match(/\S+/g) || []).length;
     el.counts.textContent = `${fmt(chars)} ${chars === 1 ? 'character' : 'characters'} · ${fmt(words)} ${words === 1 ? 'word' : 'words'}`;
+    updateSelectionCount();
+  }
+
+  /** The highlighted part of the text box, or null when nothing is highlighted. */
+  function selectedRange() {
+    const start = el.text.selectionStart;
+    const end = el.text.selectionEnd;
+    if (start == null || end == null || end <= start) return null;
+    if (!el.text.value.slice(start, end).trim()) return null;
+    return { start, end };
+  }
+
+  /** "170 of 200 words selected" while text is highlighted; a hint when the whole text is too long. */
+  function updateSelectionCount() {
+    if (!onHumanize) return;
+    const range = selectedRange();
+    let msg = '';
+    let over = false;
+    if (range) {
+      const n = countWords(el.text.value.slice(range.start, range.end));
+      msg = `${fmt(n)} of ${HUMANIZE_WORD_LIMIT} words selected`;
+      over = n > HUMANIZE_WORD_LIMIT;
+    } else if (countWords(el.text.value) > HUMANIZE_WORD_LIMIT) {
+      msg = `Over ${HUMANIZE_WORD_LIMIT} words: highlight a part to humanize`;
+      over = true;
+    }
+    el.selCount.textContent = msg;
+    el.selCount.hidden = !msg;
+    el.selCount.classList.toggle('is-over', over);
   }
 
   function render() {
@@ -312,15 +350,43 @@ export function mountTyper(root, { onHumanize = null } = {}) {
   el.logDownload.addEventListener('click', downloadLog);
   el.humanize.addEventListener('click', () => {
     if (humanizeBusy || !onHumanize) return;
-    const text = el.text.value;
-    if (!text.trim()) {
+    const value = el.text.value;
+    if (!value.trim()) {
       localError = makeError('EMPTY_TEXT');
       render();
       el.text.focus();
       return;
     }
+    // Humanize the highlighted part, or the whole text when nothing is highlighted.
+    const range = selectedRange() || { start: 0, end: value.length };
+    const part = value.slice(range.start, range.end);
+    const words = countWords(part);
+    if (words > HUMANIZE_WORD_LIMIT) {
+      const whole = range.start === 0 && range.end === value.length;
+      el.humanizeStatus.textContent = whole
+        ? `humanizeai.pro takes up to ${HUMANIZE_WORD_LIMIT} words at a time. Highlight a part (about 170 words) and press Humanize.`
+        : `That's ${fmt(words)} words. humanizeai.pro takes up to ${HUMANIZE_WORD_LIMIT} at a time, so highlight less.`;
+      el.humanizeStatus.hidden = false;
+      el.text.focus();
+      return;
+    }
     localError = null;
-    onHumanize(text);
+    humanizeRange = range;
+    onHumanize(part.trim());
+  });
+
+  // A new highlight makes an old "too many words" note out of date.
+  const clearLimitNote = () => {
+    if (!humanizeBusy && /takes up to|highlight less/.test(el.humanizeStatus.textContent)) {
+      el.humanizeStatus.textContent = '';
+      el.humanizeStatus.hidden = true;
+    }
+  };
+  for (const evt of ['select', 'keyup', 'mouseup']) {
+    el.text.addEventListener(evt, () => { updateSelectionCount(); clearLimitNote(); });
+  }
+  document.addEventListener('selectionchange', () => {
+    if (document.activeElement === el.text) updateSelectionCount();
   });
 
   el.text.addEventListener('input', () => {
@@ -454,6 +520,34 @@ export function mountTyper(root, { onHumanize = null } = {}) {
       el.humanizeStatus.hidden = !message;
       render();
     },
+    /**
+     * Puts the humanized text where the original came from: the highlighted part, or the
+     * whole box. Returns true when the whole text was replaced.
+     */
+    applyHumanized(result) {
+      const value = el.text.value;
+      const range = humanizeRange || { start: 0, end: value.length };
+      humanizeRange = null;
+      const original = value.slice(range.start, range.end);
+      // Keep the spacing/line breaks that surrounded the original part.
+      const lead = original.match(/^\s*/)[0];
+      const trail = original.match(/\s*$/)[0];
+      const replacement = lead + result.trim() + trail;
+      const whole = range.start === 0 && range.end === value.length;
+      this.setDraft(value.slice(0, range.start) + replacement + value.slice(range.end));
+      if (!whole && !el.text.disabled) {
+        // Leave the cursor right after the new text, ready to highlight the next part.
+        const caret = range.start + replacement.length;
+        el.text.focus();
+        el.text.setSelectionRange(caret, caret);
+      }
+      updateSelectionCount();
+      return whole;
+    },
+    /** Drops the remembered range (e.g. when a humanize fails). */
+    clearHumanizeRange() {
+      humanizeRange = null;
+    },
     focusText() {
       if (!el.text.disabled) {
         el.text.focus();
@@ -501,6 +595,7 @@ function buildTemplate(p) {
     <textarea id="${p}-text" class="textarea" data-ref="text" placeholder="Paste text to type…" spellcheck="false"></textarea>
     <div class="meta-row">
       <span data-ref="counts">0 characters · 0 words</span>
+      <span class="sel-count" data-ref="selCount" aria-live="polite" hidden></span>
     </div>
   </div>
 
