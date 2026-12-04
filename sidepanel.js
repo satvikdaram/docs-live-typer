@@ -124,7 +124,7 @@ function finishHumanize(message = '') {
   lockUntil = Date.now() + 1500;
   clearTimeout(humanizeTimer);
   clearTimeout(replyTimer);
-  typer.setHumanizeState({ busy: false, label: "Let's go", message });
+  typer.setHumanizeState({ busy: false, label: 'Humanize', message });
 }
 
 function humanize(text) {
@@ -205,7 +205,7 @@ chrome.runtime.onMessage.addListener((msg) => {
     else typer.focusText();
   } else {
     // A part was humanized: typing waits until you're done with the rest.
-    typer.setHumanizeState({ message: `Part humanized · ${words.toLocaleString('en-US')} words. Highlight the next part, or press Ghost.` });
+    typer.setHumanizeState({ message: `Part humanized · ${words.toLocaleString('en-US')} words. Highlight the next part, or press Start.` });
   }
 });
 

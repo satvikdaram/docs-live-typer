@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Experiment",
-  "version": "1.4.2",
+  "name": "Docs Live Typer",
+  "version": "1.4.3",
   "description": "Types text into a Google Doc one character at a time, with a side panel for humanizeai.pro.",
   "minimum_chrome_version": "116",
   "icons": {
@@ -10,7 +10,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Open Experiment",
+    "default_title": "Open Docs Live Typer",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

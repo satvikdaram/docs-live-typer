@@ -30,7 +30,7 @@ This lasts until you quit Chrome. While it's on, the bar is hidden for **every**
 
 ## Another debugger is already attached
 
-DevTools is open on the doc tab, or another extension is debugging it. Close DevTools, or turn the other extension off, then press **Ghost** or **Resume** again.
+DevTools is open on the doc tab, or another extension is debugging it. Close DevTools, or turn the other extension off, then press **Start** or **Resume** again.
 
 ## Typing stopped or paused
 

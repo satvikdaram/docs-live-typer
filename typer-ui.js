@@ -239,7 +239,7 @@ export function mountTyper(root, { onHumanize = null } = {}) {
     let key;
     let label;
     if (st.status === 'countdown') { key = 'countdown'; label = `Starting in ${st.countdownLeft}`; }
-    else if (st.status === 'typing') { key = 'typing'; label = 'Going'; }
+    else if (st.status === 'typing') { key = 'typing'; label = 'Typing'; }
     else if (st.status === 'paused') { key = 'paused'; label = 'Paused'; }
     else if (activeTab.checked && !activeTab.isDoc) { key = 'nodoc'; label = 'Not a Google Doc'; }
     else { key = 'ready'; label = 'Ready'; }
@@ -257,7 +257,7 @@ export function mountTyper(root, { onHumanize = null } = {}) {
     // Buttons
     el.stop.hidden = !active;
     el.primary.disabled = st.status === 'countdown';
-    if (!active) el.primary.textContent = 'Ghost';
+    if (!active) el.primary.textContent = 'Start';
     else if (st.status === 'countdown') el.primary.textContent = `Starting in ${st.countdownLeft}…`;
     else if (st.status === 'typing') el.primary.textContent = 'Pause';
     else el.primary.textContent = 'Resume';
@@ -360,7 +360,7 @@ export function mountTyper(root, { onHumanize = null } = {}) {
     if (words > HUMANIZE_WORD_LIMIT) {
       const whole = range.start === 0 && range.end === value.length;
       el.humanizeStatus.textContent = whole
-        ? `humanizeai.pro takes up to ${HUMANIZE_WORD_LIMIT} words at a time. Highlight a part (about 170 words) and press Let's go.`
+        ? `humanizeai.pro takes up to ${HUMANIZE_WORD_LIMIT} words at a time. Highlight a part (about 170 words) and press Humanize.`
         : `That's ${fmt(words)} words. humanizeai.pro takes up to ${HUMANIZE_WORD_LIMIT} at a time, so highlight less.`;
       el.humanizeStatus.hidden = false;
       el.text.focus();
@@ -497,7 +497,7 @@ export function mountTyper(root, { onHumanize = null } = {}) {
      * Shows humanize progress. busy disables the button and locks the text box;
      * label is the button text; message is the line under the buttons ('' hides it).
      */
-    setHumanizeState({ busy = false, label = "Let's go", message = '' } = {}) {
+    setHumanizeState({ busy = false, label = 'Humanize', message = '' } = {}) {
       humanizeBusy = busy;
       el.humanize.querySelector('[data-ref="humanizeLabel"]').textContent = label;
       el.humanizeStatus.textContent = message;
@@ -566,7 +566,7 @@ function buildTemplate(p) {
   <header class="typer-header">
     <div class="brand">
       <img class="logo" src="icons/icon48.png" alt="" width="24" height="24">
-      <h1 class="title">Experiment</h1>
+      <h1 class="title">Docs Live Typer</h1>
     </div>
     <div class="status" data-ref="status" data-state="ready" role="status" aria-live="polite">
       <span class="status-dot" aria-hidden="true"></span>
@@ -596,9 +596,9 @@ function buildTemplate(p) {
     <div class="actions">
       <button type="button" class="btn btn-secondary btn-humanize" data-ref="humanize" title="Rewrites the text in the box with humanizeai.pro">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.75l1.4 3.6 3.6 1.4-3.6 1.4L8 11.75l-1.4-3.6-3.6-1.4 3.6-1.4L8 1.75z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.5 11l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4z" fill="currentColor"/></svg>
-        <span data-ref="humanizeLabel">Let's go</span>
+        <span data-ref="humanizeLabel">Humanize</span>
       </button>
-      <button type="button" class="btn btn-primary" data-ref="primary">Ghost</button>
+      <button type="button" class="btn btn-primary" data-ref="primary">Start</button>
       <button type="button" class="btn btn-secondary" data-ref="stop" hidden>Stop</button>
     </div>
     <p class="hint humanize-status" data-ref="humanizeStatus" aria-live="polite" hidden></p>

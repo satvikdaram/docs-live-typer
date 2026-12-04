@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3
+
+- Back to the original names: **Docs Live Typer**, **Humanize**, **Start** and the **Typing** status. The removed debugging-bar note stays removed.
+
 ## 1.4.2
 
 - The panel is now titled **Experiment** (also the extension's name in Chrome). **Humanize** is now **Let's go**, and **Start** is now **Ghost**.
