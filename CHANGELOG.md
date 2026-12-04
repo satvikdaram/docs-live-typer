@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.2
+
+- The panel is now titled **Experiment** (also the extension's name in Chrome). **Humanize** is now **Let's go**, and **Start** is now **Ghost**.
+- The status shows **Going** while a run is in progress.
+- Removed the panel note about Chrome's debugging bar.
+
 ## 1.4.0
 
 - **Humanize a highlighted part:** highlight some of the text and press **Humanize** to rewrite just that part, in place. Handy for texts over humanizeai.pro's 200-word limit: do about 170 words at a time.

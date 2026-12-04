@@ -25,7 +25,7 @@ A Chrome side panel for testing the Google Docs editor and demoing what live typ
 - **Natural rhythm.** Speeds vary, common letter pairs come faster, there are pauses after punctuation and short bursts of words, plus optional fatigue and typos that get fixed.
 - **Runs in the background.** Close the panel or switch tabs and it keeps typing. Pause from anywhere with **Alt+Shift+P**.
 - **Timing log.** Download a CSV of every run: speed, pauses, typos and keystroke latency.
-- **Humanize in one click.** Press **Humanize** and the text in the box is rewritten by [humanizeai.pro](https://www.humanizeai.pro/), then typed if you like. Everything is on one screen.
+- **Humanize in one click.** Press **Let's go** and the text in the box is rewritten by [humanizeai.pro](https://www.humanizeai.pro/), then typed if you like. Everything is on one screen.
 - **A polished dark theme.** Layered surfaces, accessible contrast, keyboard friendly. No frameworks, no tracking, no build step.
 
 ## Quick start
@@ -45,7 +45,7 @@ git clone https://github.com/satvikdaram/docs-live-typer.git
 1. Open a blank doc at [docs.new](https://docs.new).
 2. Click in the doc where you want the text.
 3. Click the extension icon. The side panel opens.
-4. Paste some text and press **Start**. Typing begins right away.
+4. Paste some text and press **Ghost**. Typing begins right away.
 
 > Chrome shows a bar saying the extension *"started debugging this browser"*. That's expected: it's how real keystrokes reach Docs. Leave it open.
 
@@ -59,8 +59,8 @@ git clone https://github.com/satvikdaram/docs-live-typer.git
 | Add typos, bursts or fatigue | **Settings → Behavior** |
 | Change pause lengths | **Settings → Pauses** |
 | Get the timing data | **Download timing log** after a run |
-| Humanize text first | **Humanize** (with *Start typing after humanizing* on, it types right after) |
-| Humanize more than 200 words | Highlight about 170 words, press **Humanize**, then the next part |
+| Humanize text first | **Let's go** (with *Start typing after humanizing* on, it types right after) |
+| Humanize more than 200 words | Highlight about 170 words, press **Let's go**, then the next part |
 | See humanizeai.pro itself | **Show site** (it runs invisibly behind the panel); **← Back** hides it |
 
 ## Documentation
@@ -78,7 +78,7 @@ git clone https://github.com/satvikdaram/docs-live-typer.git
 Google Docs ignores fake JavaScript key events, so the extension sends real ones through Chrome's debugger API. Chrome always shows that bar when an extension does this. [More](docs/troubleshooting.md#the-started-debugging-this-browser-bar)
 
 **Does it send my text anywhere?**
-No. The Typer only talks to your own Chrome. Nothing is collected or uploaded. **Humanize** sends your text to humanizeai.pro, the same as using that site yourself, under its own terms.
+No. The Typer only talks to your own Chrome. Nothing is collected or uploaded. **Let's go** sends your text to humanizeai.pro, the same as using that site yourself, under its own terms.
 
 **Will it work on Google Slides, Sheets or other sites?**
 No. It only types into Google Docs documents in edit mode.

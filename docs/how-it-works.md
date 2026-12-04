@@ -60,7 +60,7 @@ The panel is one screen. The real site sits in a frame **behind** it: fixed to t
 |---|---|
 | `rules.json` | Removes `X-Frame-Options` and `Content-Security-Policy` response headers, **only** for `humanizeai.pro` and **only** for `sub_frame` requests. Normal tabs aren't touched |
 | `frame-storage-fix.js` | Runs in the page's own JavaScript world, only when embedded. Adds `SameSite=None; Secure; Partitioned` to cookies the page sets, so its cookie-popup answer can be saved. It also reads the humanized text from the site's own `/api/process` answer, because inside the panel the site often never draws the result on screen |
-| `humanizer-content.js` | When the panel's **Humanize** button sends a `postMessage` (checked to come from this extension), it puts the text into the site's input box and presses the site's own Humanize button once. The result comes from `frame-storage-fix.js`; as a fallback it also polls the output box and sends it once it stops changing for 2 s. If the site's button is stuck, the panel reloads the site once and retries |
+| `humanizer-content.js` | When the panel's **Let's go** button sends a `postMessage` (checked to come from this extension), it puts the text into the site's input box and presses the site's own Humanize button once. The result comes from `frame-storage-fix.js`; as a fallback it also polls the output box and sends it once it stops changing for 2 s. If the site's button is stuck, the panel reloads the site once and retries |
 
 ## Permissions
 
